@@ -1,0 +1,79 @@
+#include <iostream>
+#include <string>
+
+// Функция принимает строку и число, ничего не возвращает (void)
+void showWarning(std::string text, int count) {
+    for (int i = 0; i < count; i++) {
+        std::cout << "Внимание: " << text << "!" << std::endl;
+    }
+}
+
+// Функция принимает два числа и возвращает целое число (int)
+int sum(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    // Вызываем функции внутри main
+    showWarning("Система взломана", 2);
+
+    int result = sum(10, 15);
+    std::cout << "Сумма: " << result << std::endl;
+
+    return 0;
+}
+// Создаем динамический массив, который хранит внутри целые объекты User
+std::vector<User> database;
+
+User u1;
+u1.login = "admin";
+u1.id = 777;
+
+// Заталкиваем целый объект в массив!
+database.push_back(u1);
+
+// Как прочитать? Добираемся по индексу к объекту, а через точку — к его полям:
+std::cout << "Логин первого юзера в базе: " << database[0].login << std::endl;
+#include <iostream>
+#include <string>
+#include <vector>
+
+// Создаем структуру НАД main
+struct User {
+    std::string login;
+    int id;
+    std::vector<std::string> posts; // Массив внутри объекта!
+};
+
+int main() {
+    // Создаем конкретный объект по нашему чертежу
+    User player1;
+    player1.login = "kyoki";
+    player1.id = 1;
+    player1.posts.push_back("Мой первый пост на C++!");
+
+    std::cout << player1.login << " написал: " << player1.posts[0] << std::endl;
+    return 0;
+}
+#include <iostream>
+#include <vector> // ОБЯЗАТЕЛЬНО
+#include <string>
+
+int main() {
+    // Создаем вектор, который будет хранить строки
+    std::vector<std::string> names;
+
+    // Добавляем элементы в массив
+    names.push_back("lev");
+    names.push_back("maks");
+
+    // Как вывести элемент по индексу? Так же, как везде: [0]
+    std::cout << "Первый в базе: " << names[0] << std::endl;
+
+    // Как перебрать весь массив? Цикл со счетчиком до .size()
+    for (int i = 0; i < names.size(); i++) {
+        std::cout << "Юзер из массива: " << names[i] << std::endl;
+    }
+
+    return 0;
+}
